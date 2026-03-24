@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Menú Dinámico</title>
+
+<style>
+body {
+  font-family: Arial;
+}
+
+nav {
+  background: #333;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<h2>Menú Dinámico</h2>
+
+<nav id="menu"></nav>
+
+<h3>Agregar nueva opción</h3>
+<form id="formMenu">
+  <input type="text" id="nombre" placeholder="Nombre" required>
+  <input type="text" id="enlace" placeholder="Enlace (ej: /inicio)" required>
+  <button type="submit">Agregar</button>
+</form>
+
+<script>
+
+
+let datos = {
+  menu: [
+    { id: 1, nombre: "Inicio", enlace: "#inicio" },
+    { id: 2, nombre: "Servicios", enlace: "#servicios" },
+    { id: 3, nombre: "Contacto", enlace: "#contacto" }
+  ]
+};
+
+
+function renderMenu() {
+  const menuDiv = document.getElementById("menu");
+  menuDiv.innerHTML = "";
+
+  datos.menu.forEach(opcion => {
+    let link = document.createElement("a");
+    link.textContent = opcion.nombre;
+    link.href = opcion.enlace;
+
+   
+    link.onclick = function() {
+      alert("Entraste a " + opcion.nombre);
+    };
+
+    menuDiv.appendChild(link);
+  });
+}
+
+document.getElementById("formMenu").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let nombre = document.getElementById("nombre").value;
+  let enlace = document.getElementById("enlace").value;
+
+  
+  let nuevoId = datos.menu.length > 0 ? datos.menu[datos.menu.length - 1].id + 1 : 1;
+
+  if (!enlace.startsWith("#") && !enlace.startsWith("/")) {
+    alert("Enlace no válido");
+    return;
+  }
+
+  datos.menu.push({
+    id: nuevoId,
+    nombre: nombre,
+    enlace: enlace
+  });
+
+  renderMenu();
+
+  this.reset();
+});
+
+
+renderMenu();
+
+</script>
+
+</body>
+</html>
